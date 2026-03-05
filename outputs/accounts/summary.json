@@ -1,0 +1,41 @@
+[
+  {
+    "account_id": "acct001",
+    "company": "Greenfield HVAC Services",
+    "v1_generated": true,
+    "v2_generated": true,
+    "changelog_generated": true,
+    "timezone": "Mountain Time"
+  },
+  {
+    "account_id": "acct002",
+    "company": "BlueSky Plumbing & Drain",
+    "v1_generated": false,
+    "v2_generated": false,
+    "changelog_generated": false
+  },
+  {
+    "account_id": "acct003",
+    "company": "Apex Electrical Contractors",
+    "v1_generated": true,
+    "v2_generated": true,
+    "changelog_generated": true,
+    "timezone": "Central"
+  },
+  {
+    "account_id": "acct004",
+    "company": "Reliable Roofing Solutions",
+    "v1_generated": true,
+    "v2_generated": true,
+    "changelog_generated": true,
+    "timezone": "Eastern"
+  },
+  {
+    "account_id": "acct005",
+    "company": "ClearFlow Drain & Sewer",
+    "v1_generated": true,
+    "v2_generated": true,
+    "changelog_generated": true,
+    "timezone": "Arizona Time (MST, no DST)"
+  }
+]

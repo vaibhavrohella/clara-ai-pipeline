@@ -1,0 +1,26 @@
+ONBOARDING CALL TRANSCRIPT - Account: BlueSky Plumbing & Drain (acct002)
+Date: 2024-02-07
+
+Onboarding Specialist: Hi Tom, let's review your setup. Any updates?
+
+Client (Tom): A couple. Ray Lopez left the company. New on-call primary is Marcus Hill, 512-555-0211. Same 3-minute window. Nina Chen is still backup.
+
+Onboarding Specialist: Business hours still Monday to Saturday, 8 to 5?
+
+Client: Correct.
+
+Onboarding Specialist: Any new services?
+
+Client: We added tankless water heater servicing and trenchless sewer repair to our offerings.
+
+Onboarding Specialist: Emergency definition changes?
+
+Client: Add "water heater failure with no hot water for a household with infants" as an emergency too.
+
+Onboarding Specialist: Software still Housecall Pro?
+
+Client: Yes, no change.
+
+Onboarding Specialist: Anything else?
+
+Client: Yes — the quote line number changed. New number for sales quotes is 512-555-0222.

@@ -1,0 +1,30 @@
+ONBOARDING CALL TRANSCRIPT - Account: Apex Electrical Contractors (acct003)
+Date: 2024-02-10
+
+Onboarding Specialist: Hi Linda, any changes since the demo?
+
+Client (Linda): Yes. Carlos Medina's number changed — new cell is 773-555-0166. Same role, same priority.
+
+Onboarding Specialist: Phil Hong still backup?
+
+Client: Yes, no changes there.
+
+Onboarding Specialist: Hours?
+
+Client: We're adding Saturday morning hours: 8 AM to 12 PM Central. Emergencies only on Sundays.
+
+Onboarding Specialist: New services?
+
+Client: We now officially offer solar panel electrical hookups. Add that to the service list.
+
+Onboarding Specialist: Any changes to emergency definition?
+
+Client: Add "generator failure during a power outage" as an emergency trigger. We've had several of those.
+
+Onboarding Specialist: ServiceTrade still the only system?
+
+Client: Correct. Still only electrical jobs, never plumbing or sprinkler.
+
+Onboarding Specialist: Anything else?
+
+Client: EV charger inquiries should now be routed to our new EV specialist, Derek Yoon, at 773-555-0199 during business hours. He handles all the quotes.

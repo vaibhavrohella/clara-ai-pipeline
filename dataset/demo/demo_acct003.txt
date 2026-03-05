@@ -1,0 +1,34 @@
+DEMO CALL TRANSCRIPT - Account: Apex Electrical Contractors
+Date: 2024-01-19
+
+Sales Rep: Hi, welcome! Can you walk me through your business?
+
+Client (Linda Park): We're Apex Electrical Contractors, commercial and light industrial electrical work in the Chicago metro area. Panel upgrades, rewiring, EV charger installs, code compliance work.
+
+Sales Rep: Business hours?
+
+Client: Monday through Friday, 7:30 AM to 5:30 PM Central. No weekend hours except genuine emergencies.
+
+Sales Rep: Your address?
+
+Client: 3300 West Diversey Avenue, Chicago, IL 60647.
+
+Sales Rep: Emergency definition?
+
+Client: Power outage affecting an entire building, exposed live wires, electrical fire risk, panel sparking, industrial equipment down due to electrical failure.
+
+Sales Rep: Emergency contacts?
+
+Client: First escalate to our foreman, Carlos Medina — 773-555-0122. Two-minute window. Then try our owner, Phil Hong, at 773-555-0133. If no answer after two attempts each, advise caller to contact ComEd for outages or 911 for fire risk, and confirm we'll follow up within one hour.
+
+Sales Rep: Non-emergency after hours?
+
+Client: Standard message — collect name, number, job description. Return call next business day.
+
+Sales Rep: Any software?
+
+Client: We use ServiceTrade for all job tracking. Never create sprinkler or plumbing jobs in ServiceTrade — only electrical. Very important.
+
+Sales Rep: Other notes?
+
+Client: We have a dedicated line for EV charger quotes — if someone specifically asks about EV installs, note it prominently in the message. We prioritize those.

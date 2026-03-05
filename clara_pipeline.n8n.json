@@ -1,0 +1,220 @@
+{
+  "name": "Clara AI - Full Automation Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "pipeline-a",
+        "httpMethod": "POST",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-pipeline-a",
+      "name": "Webhook: Pipeline A Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300],
+      "typeVersion": 1,
+      "notes": "POST body: { account_id, transcript_text } OR use 'Run Batch' node for files"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize input - accept either direct text or file path reference\nconst body = $input.first().json;\nconst account_id = body.account_id || `acct_${Date.now()}`;\nconst transcript = body.transcript_text || body.transcript || '';\n\nif (!transcript) {\n  throw new Error('No transcript provided');\n}\n\nreturn [{ json: { account_id, transcript, timestamp: new Date().toISOString() } }];"
+      },
+      "id": "normalize-input",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.code",
+      "position": [450, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "model": "claude-haiku-4-5",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "=Extract structured account data from this transcript as JSON.\n\nReturn ONLY valid JSON with these fields:\n- company_name\n- business_hours (days, start, end, timezone)\n- office_address\n- services_supported (array)\n- emergency_definition (array)\n- emergency_routing_rules (array with name, phone, order, timeout_minutes)\n- fallback_after_emergency_fails\n- non_emergency_routing_rules\n- call_transfer_rules (timeout_minutes, retries, message_if_fails)\n- integration_constraints (array)\n- special_routing_notes (array)\n- questions_or_unknowns (array)\n- notes\n\nTRANSCRIPT:\n{{ $json.transcript }}"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "You extract structured data from call transcripts for a call-answering AI. Return ONLY valid JSON, never hallucinate missing data, use null for unknowns.",
+          "maxTokensToSample": 1500
+        }
+      },
+      "id": "llm-extract-memo",
+      "name": "LLM: Extract Account Memo",
+      "type": "n8n-nodes-base.anthropic",
+      "position": [650, 300],
+      "typeVersion": 1,
+      "notes": "Uses Claude Haiku for cost efficiency"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse LLM JSON response and add metadata\nconst llmResponse = $input.first().json;\nconst prevData = $('Normalize Input').first().json;\n\nlet memo;\ntry {\n  let text = llmResponse.content || llmResponse.text || '';\n  text = text.replace(/```json|```/g, '').trim();\n  memo = JSON.parse(text);\n} catch(e) {\n  throw new Error('Failed to parse LLM JSON: ' + e.message);\n}\n\nmemo.account_id = prevData.account_id;\nmemo.version = 'v1';\nmemo.created_at = prevData.timestamp;\n\nreturn [{ json: { memo, account_id: prevData.account_id, transcript: prevData.transcript } }];"
+      },
+      "id": "parse-memo",
+      "name": "Parse & Enrich Memo",
+      "type": "n8n-nodes-base.code",
+      "position": [850, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "model": "claude-haiku-4-5",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "=Generate a complete Retell voice agent system prompt for this home services company.\n\nRules:\n- Business hours: greet → purpose → collect name+number → route/transfer → fallback → confirm → 'anything else' → close\n- After-hours: greet → confirm emergency → collect name/number/address → attempt transfer → fallback → assure followup → close\n- Never mention function calls or system tools to callers\n- Never ask more than needed for routing\n- Include clear transfer protocol and transfer-fail protocol\n- Warm, professional tone\n\nACCOUNT DATA:\n{{ JSON.stringify($json.memo, null, 2) }}\n\nReturn ONLY the system prompt text."
+            }
+          ]
+        },
+        "options": {
+          "maxTokensToSample": 1200
+        }
+      },
+      "id": "llm-generate-prompt",
+      "name": "LLM: Generate Agent Prompt",
+      "type": "n8n-nodes-base.anthropic",
+      "position": [1050, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build complete agent spec\nconst llmResponse = $input.first().json;\nconst prev = $('Parse & Enrich Memo').first().json;\nconst memo = prev.memo;\n\nconst systemPrompt = llmResponse.content || llmResponse.text || '';\n\nconst agentSpec = {\n  agent_name: `${memo.company_name} - Clara Agent`,\n  version: 'v1',\n  voice_style: 'professional-warm',\n  voice_id: '11labs-Adrian',\n  language: 'en-US',\n  system_prompt: systemPrompt,\n  key_variables: {\n    company_name: memo.company_name,\n    timezone: memo.business_hours?.timezone,\n    business_hours_start: memo.business_hours?.start,\n    business_hours_end: memo.business_hours?.end,\n    business_days: memo.business_hours?.days,\n    office_address: memo.office_address,\n    emergency_contacts: memo.emergency_routing_rules\n  },\n  tool_invocation_placeholders: [\n    { tool: 'transfer_call', trigger: 'emergency confirmed or transfer requested' },\n    { tool: 'log_message', trigger: 'non-emergency or after-hours message taken' }\n  ],\n  call_transfer_protocol: {\n    method: 'warm_transfer',\n    announce_transfer: true,\n    transfer_timeout_seconds: (memo.call_transfer_rules?.timeout_minutes || 2) * 60,\n    retries: memo.call_transfer_rules?.retries || 2,\n    message_on_failure: memo.call_transfer_rules?.message_if_fails || 'I was unable to reach our team. Your information has been recorded.'\n  },\n  fallback_protocol: {\n    collect: ['full_name', 'callback_number', 'service_address'],\n    assurance_message: 'Your information has been recorded and our team will contact you very soon.'\n  }\n};\n\nreturn [{ json: { memo, agentSpec, account_id: prev.account_id } }];"
+      },
+      "id": "build-agent-spec",
+      "name": "Build Agent Spec",
+      "type": "n8n-nodes-base.code",
+      "position": [1250, 300],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/outputs/accounts/{{ $json.account_id }}/v1/account_memo.json",
+        "dataPropertyName": "memo",
+        "options": { "append": false }
+      },
+      "id": "save-memo",
+      "name": "Save: Account Memo v1",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "position": [1450, 200],
+      "typeVersion": 1,
+      "notes": "Saves memo JSON to file system"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/outputs/accounts/{{ $json.account_id }}/v1/agent_spec.json",
+        "dataPropertyName": "agentSpec",
+        "options": { "append": false }
+      },
+      "id": "save-agent-spec",
+      "name": "Save: Agent Spec v1",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "position": [1450, 400],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "authentication": "apiKey",
+        "resource": "task",
+        "operation": "create",
+        "name": "=Review Clara Agent v1 - {{ $('Parse & Enrich Memo').first().json.memo.company_name }}",
+        "notes": "=Account ID: {{ $json.account_id }}\nServices: {{ $('Parse & Enrich Memo').first().json.memo.services_supported?.join(', ') }}\nTimezone: {{ $('Parse & Enrich Memo').first().json.memo.business_hours?.timezone }}\n\nv1 memo and agent spec have been auto-generated. Please review and approve before onboarding call.",
+        "projectId": "YOUR_ASANA_PROJECT_ID"
+      },
+      "id": "create-asana-task",
+      "name": "Create Task: Asana",
+      "type": "n8n-nodes-base.asana",
+      "position": [1650, 300],
+      "typeVersion": 1,
+      "notes": "Optional: Set ASANA_API_KEY in environment. Falls through if not configured.",
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "path": "pipeline-b",
+        "httpMethod": "POST",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-pipeline-b",
+      "name": "Webhook: Pipeline B Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 600],
+      "typeVersion": 1,
+      "notes": "POST body: { account_id, onboarding_transcript }"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Load existing v1 memo (in production, read from storage)\nconst body = $input.first().json;\nconst account_id = body.account_id;\nconst onboarding_transcript = body.onboarding_transcript;\n\nif (!account_id || !onboarding_transcript) {\n  throw new Error('Missing account_id or onboarding_transcript');\n}\n\n// In production: load from Supabase/file\n// For demo: expect v1_memo passed in body or fetched separately\nconst v1_memo = body.v1_memo || {};\n\nreturn [{ json: { account_id, onboarding_transcript, v1_memo, timestamp: new Date().toISOString() } }];"
+      },
+      "id": "load-v1-memo",
+      "name": "Load v1 Memo",
+      "type": "n8n-nodes-base.code",
+      "position": [450, 600],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "model": "claude-haiku-4-5",
+        "messages": {
+          "values": [
+            {
+              "role": "user",
+              "content": "=Given this existing account memo (v1) and a new onboarding call transcript, extract ONLY what changed.\n\nReturn JSON:\n{\n  \"changed_fields\": { ...only changed fields... },\n  \"changelog_entries\": [\"Changed X from Y to Z\", ...]\n}\n\nEXISTING MEMO:\n{{ JSON.stringify($json.v1_memo, null, 2) }}\n\nONBOARDING TRANSCRIPT:\n{{ $json.onboarding_transcript }}"
+            }
+          ]
+        },
+        "options": {
+          "systemMessage": "Extract only changes. Return valid JSON only. Never hallucinate. Use changelog_entries array.",
+          "maxTokensToSample": 1000
+        }
+      },
+      "id": "llm-extract-updates",
+      "name": "LLM: Extract Updates",
+      "type": "n8n-nodes-base.anthropic",
+      "position": [650, 600],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "jsCode": "// Apply patch and produce v2 memo\nconst llmResp = $input.first().json;\nconst prev = $('Load v1 Memo').first().json;\n\nlet updates;\ntry {\n  let text = (llmResp.content || llmResp.text || '').replace(/```json|```/g, '').trim();\n  updates = JSON.parse(text);\n} catch(e) {\n  updates = { changed_fields: {}, changelog_entries: ['Parse error - manual review needed'] };\n}\n\n// Deep merge\nfunction deepMerge(base, patch) {\n  const result = { ...base };\n  for (const [k, v] of Object.entries(patch)) {\n    if (v && typeof v === 'object' && !Array.isArray(v) && typeof base[k] === 'object') {\n      result[k] = deepMerge(base[k], v);\n    } else {\n      result[k] = v;\n    }\n  }\n  return result;\n}\n\nconst v2_memo = deepMerge(prev.v1_memo, updates.changed_fields || {});\nv2_memo.version = 'v2';\nv2_memo.updated_at = prev.timestamp;\n\nconst changelog = {\n  account_id: prev.account_id,\n  company_name: v2_memo.company_name,\n  from_version: 'v1',\n  to_version: 'v2',\n  changes: updates.changelog_entries || [],\n  diff_summary: updates.changed_fields || {}\n};\n\nreturn [{ json: { v2_memo, changelog, account_id: prev.account_id } }];"
+      },
+      "id": "apply-patch-v2",
+      "name": "Apply Patch → v2 Memo",
+      "type": "n8n-nodes-base.code",
+      "position": [850, 600],
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "Webhook: Pipeline A Trigger": { "main": [[{ "node": "Normalize Input", "type": "main", "index": 0 }]] },
+    "Normalize Input": { "main": [[{ "node": "LLM: Extract Account Memo", "type": "main", "index": 0 }]] },
+    "LLM: Extract Account Memo": { "main": [[{ "node": "Parse & Enrich Memo", "type": "main", "index": 0 }]] },
+    "Parse & Enrich Memo": { "main": [[{ "node": "LLM: Generate Agent Prompt", "type": "main", "index": 0 }]] },
+    "LLM: Generate Agent Prompt": { "main": [[{ "node": "Build Agent Spec", "type": "main", "index": 0 }]] },
+    "Build Agent Spec": {
+      "main": [[
+        { "node": "Save: Account Memo v1", "type": "main", "index": 0 },
+        { "node": "Save: Agent Spec v1", "type": "main", "index": 0 },
+        { "node": "Create Task: Asana", "type": "main", "index": 0 }
+      ]]
+    },
+    "Webhook: Pipeline B Trigger": { "main": [[{ "node": "Load v1 Memo", "type": "main", "index": 0 }]] },
+    "Load v1 Memo": { "main": [[{ "node": "LLM: Extract Updates", "type": "main", "index": 0 }]] },
+    "LLM: Extract Updates": { "main": [[{ "node": "Apply Patch → v2 Memo", "type": "main", "index": 0 }]] }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "_meta": {
+    "description": "Clara AI - Demo Call to Retell Agent automation pipeline",
+    "version": "1.0.0",
+    "requiredEnvVars": ["ANTHROPIC_API_KEY"],
+    "optionalEnvVars": ["ASANA_API_KEY", "ASANA_PROJECT_ID"]
+  }
+}

@@ -1,0 +1,30 @@
+ONBOARDING CALL TRANSCRIPT - Account: Greenfield HVAC Services (acct001)
+Date: 2024-02-05
+
+Onboarding Specialist: Hi Sarah, let's confirm and update your setup. Any changes since our demo call?
+
+Client (Sarah): Yes, a few things. We hired a third on-call tech, so the escalation order changed. After Dave Ruiz, try Kevin Park at 720-555-0277. Same 2-minute window. If all three fail, the 30-minute callback guarantee still stands.
+
+Onboarding Specialist: Got it. Hours still the same?
+
+Client: Actually we added Saturday hours — 8 AM to 2 PM Mountain Time now.
+
+Onboarding Specialist: Address still correct?
+
+Client: Yes, same address.
+
+Onboarding Specialist: Any new services?
+
+Client: We're now doing mini-split installs and EV-related HVAC work (like cooling for EV charger rooms). Please add those to our service list.
+
+Onboarding Specialist: Any changes to your emergency definition?
+
+Client: Yes — add "complete system failure at a commercial building" as an emergency. We had a situation last month and it should have been escalated.
+
+Onboarding Specialist: Software changes?
+
+Client: Still ServiceTitan. No changes there.
+
+Onboarding Specialist: Anything else?
+
+Client: Yes — Janet moved on. Our new office manager for contract renewals is Patricia Wells, same number 720-555-0301.

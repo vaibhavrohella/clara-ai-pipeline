@@ -1,0 +1,16 @@
+{
+  "account_id": "acct001",
+  "company_name": "Greenfield HVAC Services",
+  "from_version": "v1",
+  "to_version": "v2",
+  "changes": [
+    "Weekend hours added or modified",
+    "Emergency trigger added: complete system failure at a commercial building"
+  ],
+  "diff_summary": {
+    "emergency_definition": [
+      "See transcript for emergency triggers",
+      "complete system failure at a commercial building"
+    ]
+  }
+}

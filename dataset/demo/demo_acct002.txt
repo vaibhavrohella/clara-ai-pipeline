@@ -1,0 +1,34 @@
+DEMO CALL TRANSCRIPT - Account: BlueSky Plumbing & Drain
+Date: 2024-01-17
+
+Sales Rep: Thanks for your time today. Can you introduce your company?
+
+Client (Tom Bradley): Sure. BlueSky Plumbing & Drain, we're out of Austin, Texas. Residential plumbing mostly — leaks, drain cleaning, water heater installs, fixture replacements.
+
+Sales Rep: What are your hours?
+
+Client: Monday to Saturday, 8 AM to 5 PM Central Time.
+
+Sales Rep: Address?
+
+Client: 1102 South Congress Ave, Austin, TX 78704.
+
+Sales Rep: What constitutes an emergency call for you?
+
+Client: Active water leak that's flooding, sewage backup, burst pipe, no hot water for elderly or disabled resident, gas smell near plumbing.
+
+Sales Rep: Emergency routing?
+
+Client: Call our on-call tech, Ray Lopez, at 512-555-0177. He has a 3-minute response window. If no answer, call the backup, Nina Chen, at 512-555-0199. If both fail, tell the caller to call 911 if there's flooding risk, otherwise we'll call back within 45 minutes.
+
+Sales Rep: Non-emergency after hours?
+
+Client: Take name, number, and a brief description of the issue. We'll follow up next morning.
+
+Sales Rep: Software or integrations?
+
+Client: We use Housecall Pro. All new job bookings go through Housecall Pro. Do not create jobs in any other system.
+
+Sales Rep: Anything else?
+
+Client: If someone calls about a quote they requested online, transfer them to our sales inbox — that's 512-555-0155 during business hours.

@@ -1,0 +1,85 @@
+{
+  "company_name": "ClearFlow Drain & Sewer",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "start": "07:00 AM",
+    "end": "07:00 PM",
+    "timezone": "Arizona Time (MST, no DST)"
+  },
+  "office_address": "5500 North 7th Street, Phoenix, AZ 85014",
+  "services_supported": [
+    "Residential drain cleaning",
+    "Light commercial drain cleaning",
+    "Sewer line repairs",
+    "Hydro jetting",
+    "Camera inspections",
+    "Grease trap cleaning",
+    "Hydro jetting for commercial kitchens"
+  ],
+  "emergency_definition": [
+    "Sewage backup in the home",
+    "Main line completely blocked",
+    "Flooding from drain",
+    "Health hazard situations",
+    "Sewage smell in the home without visible backup"
+  ],
+  "emergency_routing_rules": [
+    {
+      "name": "Bobby Salazar (On-call tech)",
+      "phone": "602-555-0180",
+      "order": 1,
+      "timeout_minutes": 3
+    },
+    {
+      "name": "Tina Vargas (Backup)",
+      "phone": "602-555-0191",
+      "order": 2,
+      "timeout_minutes": 3
+    }
+  ],
+  "fallback_after_emergency_fails": "Tell caller ClearFlow will call back in 30 minutes. Collect caller name, phone number, and address.",
+  "non_emergency_routing_rules": "Take message, call back during business hours",
+  "call_transfer_rules": {
+    "timeout_minutes": 3,
+    "retries": null,
+    "message_if_fails": "We will call you back within 30 minutes"
+  },
+  "integration_constraints": [
+    "All jobs must be entered into FieldEdge dispatch system",
+    "Do not use email or other systems for job entry"
+  ],
+  "special_routing_notes": [
+    "Grease trap cleaning calls from restaurants should be noted separately and routed to commercial crew",
+    "All commercial callers should be asked if they are a restaurant or food service to determine crew routing"
+  ],
+  "questions_or_unknowns": [
+    "Number of retries for emergency calls not specified",
+    "Specific commercial crew contact information not provided",
+    "Definition of 'response window' for on-call tech (answer time vs. arrival time) unclear"
+  ],
+  "notes": "Company operates in Phoenix, Arizona on Mountain Standard Time year-round without observing daylight saving. Primary on-call contact is Bobby Salazar with 3-minute response window. All work must be logged in FieldEdge system. Commercial grease trap work has separate workflow.",
+  "account_id": "acct005",
+  "version": "v2",
+  "business_hours.days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+  ],
+  "business_hours.sunday_hours": {
+    "start": "09:00 AM",
+    "end": "03:00 PM",
+    "emergency_only": true
+  },
+  "emergency_routing_rules[0].name": "Bobby Salazar (Dispatch Lead)"
+}

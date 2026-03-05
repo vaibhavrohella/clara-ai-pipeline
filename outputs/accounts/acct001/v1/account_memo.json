@@ -1,0 +1,65 @@
+{
+  "company_name": "Greenfield HVAC Services",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "07:00 AM",
+    "end": "06:00 PM",
+    "timezone": "Mountain Time"
+  },
+  "office_address": "4821 Larimer Street, Denver, CO 80216",
+  "services_supported": [
+    "Residential HVAC installations",
+    "Commercial HVAC installations",
+    "HVAC repairs",
+    "Maintenance contracts"
+  ],
+  "emergency_definition": [
+    "No heat in winter",
+    "No AC when temperature is over 95 degrees",
+    "Gas leaks",
+    "Carbon monoxide",
+    "Commercial system completely down"
+  ],
+  "emergency_routing_rules": [
+    {
+      "name": "Mike Tran (Lead Tech)",
+      "phone": "720-555-0191",
+      "order": 1,
+      "timeout_minutes": 2
+    },
+    {
+      "name": "Dave Ruiz",
+      "phone": "720-555-0234",
+      "order": 2,
+      "timeout_minutes": 2
+    }
+  ],
+  "fallback_after_emergency_fails": "Leave voicemail message; company will return call within 30 minutes",
+  "non_emergency_routing_rules": "Take a message and inform caller that Greenfield HVAC will call back next business day",
+  "call_transfer_rules": {
+    "timeout_minutes": 2,
+    "retries": null,
+    "message_if_fails": "Leave voicemail; callback guaranteed within 30 minutes for emergencies"
+  },
+  "integration_constraints": [
+    "All jobs must be created in ServiceTitan",
+    "Never use any other job scheduling system"
+  ],
+  "special_routing_notes": [
+    "Weekend emergency calls accepted; no scheduled jobs on weekends",
+    "Maintenance contract renewal calls route to office manager Janet (720-555-0301) during business hours only"
+  ],
+  "questions_or_unknowns": [
+    "What is the definition of 'commercial client system completely down' \u2014 does it require confirmation or client notification?",
+    "Should maintenance contract calls during non-business hours be treated as emergency or standard voicemail?"
+  ],
+  "notes": "Client emphasizes 30-minute callback guarantee for emergencies. ServiceTitan integration is mandatory for all job creation. Janet (office manager) handles maintenance contract renewals during business hours only.",
+  "account_id": "acct001",
+  "version": "v1"
+}

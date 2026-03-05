@@ -1,0 +1,70 @@
+{
+  "account_id": "acct004",
+  "company_name": "Reliable Roofing Solutions",
+  "from_version": "v1",
+  "to_version": "v2",
+  "changes": [
+    "Changed Jerome King phone from 404-555-0144 to 404-555-0177",
+    "Added Saturday to business_hours days with hours 8:00 AM - 1:00 PM Eastern, year-round",
+    "Added 'Solar panel roofing integration' to services_supported",
+    "Added 'Hail damage with active interior leak' to emergency_definition",
+    "Added mandatory insurance claim question requirement: agent must ask 'Is this related to an insurance claim or storm damage?' before ending every call",
+    "Updated version from v1 to v2"
+  ],
+  "diff_summary": {
+    "business_hours": {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "start": "08:00 AM",
+      "end": "05:00 PM",
+      "timezone": "Eastern",
+      "saturday_hours": "08:00 AM - 01:00 PM"
+    },
+    "services_supported": [
+      "Residential roofing repairs",
+      "Roof replacements",
+      "Storm damage assessment",
+      "Gutter services",
+      "Solar panel roofing integration"
+    ],
+    "emergency_definition": [
+      "Active roof leak during a storm",
+      "Structural damage visible",
+      "Interior flooding due to roof failure",
+      "Hail damage with active interior leak"
+    ],
+    "emergency_routing_rules": [
+      {
+        "name": "Jerome King (Field Supervisor)",
+        "phone": "404-555-0177",
+        "order": 1,
+        "timeout_minutes": 5
+      },
+      {
+        "name": "Tanya Simmons (Office Manager)",
+        "phone": "404-555-0155",
+        "order": 2,
+        "timeout_minutes": 5
+      }
+    ],
+    "special_routing_notes": [
+      "Saturday hours: 8:00 AM - 1:00 PM Eastern, year-round",
+      "Field supervisor Jerome King is often on roofs \u2014 allow 5-minute timeout",
+      "Flag calls mentioning insurance or adjusters as 'Insurance Claim' for dedicated representative handling",
+      "Agent must ask 'Is this related to an insurance claim or storm damage?' before ending every call"
+    ],
+    "questions_or_unknowns": [
+      "Saturday emergency routing procedures not specified",
+      "AccuLynx integration method not detailed",
+      "Identity of dedicated insurance claim representative not provided",
+      "After-hours callback timeframe for non-emergencies: exact window not specified beyond 'next morning'"
+    ],
+    "version": "v2"
+  }
+}

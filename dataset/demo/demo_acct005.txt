@@ -1,0 +1,34 @@
+DEMO CALL TRANSCRIPT - Account: ClearFlow Drain & Sewer
+Date: 2024-01-24
+
+Sales Rep: Great to meet you. Tell us about ClearFlow.
+
+Client (Rachel Torres): ClearFlow Drain & Sewer, we're in Phoenix, Arizona. Residential and light commercial drain cleaning, sewer line repairs, hydro jetting, camera inspections.
+
+Sales Rep: Hours?
+
+Client: Monday through Saturday, 7 AM to 7 PM Arizona Time — so Mountain Standard all year, we don't observe daylight saving.
+
+Sales Rep: Office address?
+
+Client: 5500 North 7th Street, Phoenix, AZ 85014.
+
+Sales Rep: Emergencies?
+
+Client: Sewage backup in the home, main line completely blocked, flooding from drain, health hazard situations.
+
+Sales Rep: Emergency contacts?
+
+Client: On-call tech is Bobby Salazar, 602-555-0180. Three-minute response window. Backup is Tina Vargas, 602-555-0191. If neither answers, tell the caller we'll call back in 30 minutes and collect their name, number, and address.
+
+Sales Rep: Non-emergency?
+
+Client: Take message, call back during business hours.
+
+Sales Rep: Software?
+
+Client: We use FieldEdge for dispatch. All jobs go into FieldEdge, not email, not anything else.
+
+Sales Rep: Other notes?
+
+Client: We also do grease trap cleaning for restaurants. If a restaurant calls about grease traps, note it separately — those go to our commercial crew.

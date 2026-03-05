@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clara AI Pipeline Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0f1117; color: #e0e0e0; min-height: 100vh; }
+  header { background: #1a1d27; border-bottom: 1px solid #2a2d3a; padding: 16px 32px; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 18px; font-weight: 700; color: #fff; }
+  header span { font-size: 13px; color: #666; background: #2a2d3a; padding: 3px 10px; border-radius: 20px; }
+  .main { padding: 32px; max-width: 1200px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .card { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 12px; padding: 20px; }
+  .card h2 { font-size: 14px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .account-card { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 12px; overflow: hidden; }
+  .account-header { padding: 16px 20px; background: #1e2130; border-bottom: 1px solid #2a2d3a; display: flex; justify-content: space-between; align-items: center; }
+  .account-name { font-weight: 700; font-size: 15px; }
+  .account-id { font-size: 12px; color: #666; font-family: monospace; }
+  .badges { display: flex; gap: 6px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  .badge-v1 { background: #1e3a5f; color: #4fa3e3; }
+  .badge-v2 { background: #1e4a2e; color: #4caf82; }
+  .badge-pending { background: #3a2e1e; color: #e3a04f; }
+  .account-body { padding: 16px 20px; }
+  .field { margin-bottom: 8px; font-size: 13px; }
+  .field label { color: #666; margin-right: 6px; }
+  .field value { color: #ccc; }
+  .services { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .service-tag { background: #252836; border: 1px solid #333; border-radius: 4px; font-size: 11px; padding: 2px 8px; color: #aaa; }
+  .diff-section { margin-top: 32px; }
+  .diff-section h2 { font-size: 20px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+  .diff-viewer { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 12px; overflow: hidden; }
+  .diff-header { padding: 12px 20px; background: #1e2130; border-bottom: 1px solid #2a2d3a; display: flex; gap: 16px; align-items: center; }
+  .diff-header select { background: #252836; border: 1px solid #333; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 13px; }
+  .diff-body { padding: 20px; }
+  .change-item { border-left: 3px solid; padding: 10px 14px; margin-bottom: 8px; border-radius: 0 6px 6px 0; background: rgba(255,255,255,0.02); }
+  .change-item.added { border-color: #4caf82; }
+  .change-item.modified { border-color: #4fa3e3; }
+  .change-item.removed { border-color: #e3574f; }
+  .change-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .change-item.added .change-label { color: #4caf82; }
+  .change-item.modified .change-label { color: #4fa3e3; }
+  .change-item.removed .change-label { color: #e3574f; }
+  .change-text { font-size: 13px; color: #ccc; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .metric { background: #1a1d27; border: 1px solid #2a2d3a; border-radius: 8px; padding: 16px; text-align: center; }
+  .metric-value { font-size: 32px; font-weight: 800; color: #fff; }
+  .metric-label { font-size: 12px; color: #666; margin-top: 4px; }
+  .prompt-viewer { background: #0d0f17; border: 1px solid #2a2d3a; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 12px; line-height: 1.6; color: #a0c4ff; white-space: pre-wrap; max-height: 300px; overflow-y: auto; margin-top: 8px; }
+  .tab-group { display: flex; gap: 1px; background: #2a2d3a; border-radius: 8px; padding: 1px; width: fit-content; margin-bottom: 16px; }
+  .tab { padding: 6px 16px; border-radius: 6px; font-size: 13px; cursor: pointer; color: #888; }
+  .tab.active { background: #1a1d27; color: #fff; }
+  .empty-state { text-align: center; padding: 48px; color: #555; }
+  .empty-state h3 { font-size: 18px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#4fa3e3" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="#4fa3e3" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>Clara AI Pipeline Dashboard</h1>
+  <span>Zero-cost automation · 5 accounts</span>
+</header>
+
+<div class="main">
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-value" id="m-accounts">5</div><div class="metric-label">Accounts Processed</div></div>
+    <div class="metric"><div class="metric-value" id="m-v1">5</div><div class="metric-label">v1 Agents Generated</div></div>
+    <div class="metric"><div class="metric-value" id="m-v2">5</div><div class="metric-label">v2 Agents Generated</div></div>
+    <div class="metric"><div class="metric-value" id="m-changes">18</div><div class="metric-label">Total Changes Logged</div></div>
+  </div>
+
+  <div class="grid" id="accounts-grid">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="diff-section">
+    <h2>Change Diff Viewer (v1 → v2)</h2>
+    <div class="diff-viewer">
+      <div class="diff-header">
+        <label style="font-size:13px;color:#888">Account:</label>
+        <select id="diff-select" onchange="renderDiff(this.value)">
+          <option value="acct001">acct001 · Greenfield HVAC</option>
+          <option value="acct002">acct002 · BlueSky Plumbing</option>
+          <option value="acct003">acct003 · Apex Electrical</option>
+          <option value="acct004">acct004 · Reliable Roofing</option>
+          <option value="acct005">acct005 · ClearFlow Drain</option>
+        </select>
+      </div>
+      <div class="diff-body" id="diff-body">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ACCOUNTS = [
+  {
+    id: "acct001",
+    name: "Greenfield HVAC Services",
+    tz: "Mountain Time",
+    hours: "Mon-Sat, 7AM-6PM",
+    services: ["HVAC Install", "Repairs", "Maintenance", "Mini-splits", "EV HVAC"],
+    software: "ServiceTitan",
+    v1: true, v2: true
+  },
+  {
+    id: "acct002",
+    name: "BlueSky Plumbing & Drain",
+    tz: "Central Time",
+    hours: "Mon-Sat, 8AM-5PM",
+    services: ["Leaks", "Drain Cleaning", "Water Heaters", "Trenchless Sewer"],
+    software: "Housecall Pro",
+    v1: true, v2: true
+  },
+  {
+    id: "acct003",
+    name: "Apex Electrical Contractors",
+    tz: "Central Time",
+    hours: "Mon-Sat, 7:30AM-5:30PM",
+    services: ["Panel Upgrades", "Rewiring", "EV Chargers", "Solar Hookups"],
+    software: "ServiceTrade",
+    v1: true, v2: true
+  },
+  {
+    id: "acct004",
+    name: "Reliable Roofing Solutions",
+    tz: "Eastern Time",
+    hours: "Mon-Sat, 8AM-5PM",
+    services: ["Repairs", "Replacements", "Storm Damage", "Solar Roofing"],
+    software: "AccuLynx",
+    v1: true, v2: true
+  },
+  {
+    id: "acct005",
+    name: "ClearFlow Drain & Sewer",
+    tz: "Arizona (MST year-round)",
+    hours: "Mon-Sun, 7AM-7PM",
+    services: ["Drain Cleaning", "Sewer Repair", "Hydro Jetting", "Grease Traps"],
+    software: "FieldEdge",
+    v1: true, v2: true
+  }
+];
+
+const CHANGELOGS = {
+  acct001: [
+    { type: "added", label: "New Emergency Contact", text: "Kevin Park (720-555-0277) added as 3rd escalation option" },
+    { type: "modified", label: "Business Hours", text: "Saturday hours added: 8AM–2PM Mountain Time" },
+    { type: "added", label: "New Services", text: "Mini-split installs and EV HVAC cooling added to service list" },
+    { type: "modified", label: "Emergency Definition", text: "Added: 'Complete system failure at a commercial building'" },
+    { type: "modified", label: "Staff Change", text: "Office manager Janet → Patricia Wells (same number: 720-555-0301)" },
+  ],
+  acct002: [
+    { type: "modified", label: "Emergency Contact", text: "Primary on-call changed: Ray Lopez → Marcus Hill (512-555-0211)" },
+    { type: "added", label: "New Services", text: "Tankless water heater servicing and trenchless sewer repair added" },
+    { type: "modified", label: "Emergency Definition", text: "Added: 'Water heater failure with no hot water for household with infants'" },
+    { type: "modified", label: "Quote Line", text: "Sales quote number updated to 512-555-0222" },
+  ],
+  acct003: [
+    { type: "modified", label: "Phone Number", text: "Carlos Medina's number updated to 773-555-0166" },
+    { type: "modified", label: "Business Hours", text: "Saturday morning hours added: 8AM–12PM Central" },
+    { type: "added", label: "New Service", text: "Solar panel electrical hookups added" },
+    { type: "modified", label: "Emergency Definition", text: "Added: 'Generator failure during a power outage'" },
+    { type: "modified", label: "EV Routing", text: "EV charger inquiries → Derek Yoon (773-555-0199) during business hours" },
+  ],
+  acct004: [
+    { type: "modified", label: "Phone Number", text: "Jerome King's number updated to 404-555-0177" },
+    { type: "modified", label: "Business Hours", text: "Saturday 8AM–1PM Eastern confirmed year-round (not seasonal)" },
+    { type: "added", label: "New Service", text: "Solar panel roofing integration added" },
+    { type: "modified", label: "Emergency Definition", text: "Added: 'Hail damage with active interior leak'" },
+    { type: "added", label: "New Workflow", text: "Agent must always ask about insurance claims before closing call" },
+  ],
+  acct005: [
+    { type: "modified", label: "Title Update", text: "Bobby Salazar promoted to Dispatch Lead (updated in transfer announcement)" },
+    { type: "modified", label: "Business Hours", text: "Sunday hours added: 9AM–3PM (emergency calls only)" },
+    { type: "added", label: "New Service", text: "Hydro jetting for commercial kitchens added" },
+    { type: "modified", label: "Emergency Definition", text: "Added: 'Sewage smell in home without visible backup'" },
+    { type: "modified", label: "Routing Logic", text: "Commercial callers must be asked: restaurant or food service? (determines crew)" },
+  ]
+};
+
+function renderAccounts() {
+  const grid = document.getElementById('accounts-grid');
+  grid.innerHTML = ACCOUNTS.map(a => `
+    <div class="account-card">
+      <div class="account-header">
+        <div>
+          <div class="account-name">${a.name}</div>
+          <div class="account-id">${a.id}</div>
+        </div>
+        <div class="badges">
+          ${a.v1 ? '<span class="badge badge-v1">v1</span>' : ''}
+          ${a.v2 ? '<span class="badge badge-v2">v2</span>' : '<span class="badge badge-pending">pending</span>'}
+        </div>
+      </div>
+      <div class="account-body">
+        <div class="field"><label>Hours:</label><value>${a.hours}</value></div>
+        <div class="field"><label>Timezone:</label><value>${a.tz}</value></div>
+        <div class="field"><label>Software:</label><value>${a.software}</value></div>
+        <div class="field"><label>Services:</label>
+          <div class="services">${a.services.map(s => `<span class="service-tag">${s}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderDiff(accountId) {
+  const changes = CHANGELOGS[accountId] || [];
+  const body = document.getElementById('diff-body');
+  if (!changes.length) {
+    body.innerHTML = '<div class="empty-state"><h3>No changes recorded</h3></div>';
+    return;
+  }
+  body.innerHTML = `
+    <div style="margin-bottom:12px;font-size:13px;color:#666">${changes.length} changes from v1 → v2</div>
+    ${changes.map(c => `
+      <div class="change-item ${c.type}">
+        <div class="change-label">${c.label}</div>
+        <div class="change-text">${c.text}</div>
+      </div>
+    `).join('')}
+  `;
+}
+
+renderAccounts();
+renderDiff('acct001');
+</script>
+</body>
+</html>

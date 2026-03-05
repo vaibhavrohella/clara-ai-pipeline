@@ -1,0 +1,67 @@
+{
+  "company_name": "Reliable Roofing Solutions",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "08:00 AM",
+    "end": "05:00 PM",
+    "timezone": "Eastern"
+  },
+  "office_address": "789 Peachtree Industrial Blvd, Norcross, GA 30071",
+  "services_supported": [
+    "Residential roofing repairs",
+    "Roof replacements",
+    "Storm damage assessment",
+    "Gutter services"
+  ],
+  "emergency_definition": [
+    "Active roof leak during a storm",
+    "Structural damage visible",
+    "Interior flooding due to roof failure"
+  ],
+  "emergency_routing_rules": [
+    {
+      "name": "Jerome King (Field Supervisor)",
+      "phone": "404-555-0144",
+      "order": 1,
+      "timeout_minutes": 5
+    },
+    {
+      "name": "Tanya Simmons (Office Manager)",
+      "phone": "404-555-0155",
+      "order": 2,
+      "timeout_minutes": 5
+    }
+  ],
+  "fallback_after_emergency_fails": "Instruct caller to place a tarp if safe to do so, take photos, and inform them the company will call within 2 hours",
+  "non_emergency_routing_rules": "Capture full name, address, callback number, and issue description. Flag for next morning review.",
+  "call_transfer_rules": {
+    "timeout_minutes": 5,
+    "retries": null,
+    "message_if_fails": "Instruct caller to place a tarp if safe to do so, take photos, and inform them the company will call within 2 hours"
+  },
+  "integration_constraints": [
+    "All leads must be logged in AccuLynx project management system",
+    "Do not use any other CRM"
+  ],
+  "special_routing_notes": [
+    "Saturday work during storm season is possible but not guaranteed",
+    "Field supervisor Jerome King is often on roofs \u2014 allow 5-minute timeout",
+    "Flag calls mentioning insurance or adjusters as 'Insurance Claim' for dedicated representative handling"
+  ],
+  "questions_or_unknowns": [
+    "Saturday business hours during storm season \u2014 specific hours not defined",
+    "Saturday emergency routing procedures not specified",
+    "AccuLynx integration method not detailed",
+    "Identity of dedicated insurance claim representative not provided",
+    "After-hours callback timeframe for non-emergencies: exact window not specified beyond 'next morning'"
+  ],
+  "notes": "Roofing company with strong focus on emergency response. Insurance claims require special handling. AccuLynx integration is mandatory. Jerome King's on-roof availability requires extended timeout window.",
+  "account_id": "acct004",
+  "version": "v1"
+}

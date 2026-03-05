@@ -1,0 +1,50 @@
+{
+  "account_id": "acct003",
+  "company_name": "Apex Electrical Contractors",
+  "from_version": "v1",
+  "to_version": "v2",
+  "changes": [
+    "Changed Carlos Medina phone from 773-555-0122 to 773-555-0166",
+    "Added Saturday business hours: 8:00 AM to 12:00 PM Central",
+    "Updated emergency policy to allow Sunday emergencies only",
+    "Added 'Solar panel electrical hookups' to services_supported",
+    "Added 'Generator failure during a power outage' to emergency_definition",
+    "Added EV charger routing to Derek Yoon (773-555-0199) for quotes during business hours"
+  ],
+  "diff_summary": {
+    "business_hours.days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "business_hours.end_saturday": "12:00 PM",
+    "business_hours.saturday_note": "Saturday 8:00 AM - 12:00 PM Central",
+    "emergency_routing_rules[0].phone": "773-555-0166",
+    "services_supported": [
+      "Panel upgrades",
+      "Rewiring",
+      "EV charger installs",
+      "Code compliance work",
+      "Solar panel electrical hookups"
+    ],
+    "emergency_definition": [
+      "Power outage affecting an entire building",
+      "Exposed live wires",
+      "Electrical fire risk",
+      "Panel sparking",
+      "Industrial equipment down due to electrical failure",
+      "Generator failure during a power outage"
+    ],
+    "special_routing_notes": [
+      "No weekend hours except for genuine emergencies",
+      "Saturday hours: 8 AM to 12 PM Central (emergencies only on Sundays)",
+      "EV charger inquiries routed to Derek Yoon (EV specialist) at 773-555-0199 during business hours",
+      "If caller specifically asks about EV installs, note prominently in message",
+      "EV charger inquiries are prioritized"
+    ],
+    "version": "v2"
+  }
+}

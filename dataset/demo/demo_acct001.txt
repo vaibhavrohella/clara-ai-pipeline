@@ -1,0 +1,34 @@
+DEMO CALL TRANSCRIPT - Account: Greenfield HVAC Services
+Date: 2024-01-15
+
+Sales Rep: Hi, thanks for joining us today. Can you tell me a bit about your business?
+
+Client (Sarah): Sure! We're Greenfield HVAC Services based in Denver, Colorado. We do residential and commercial HVAC — installations, repairs, maintenance contracts.
+
+Sales Rep: Great. What are your normal business hours?
+
+Client: Monday through Friday, 7 AM to 6 PM Mountain Time. We also do emergency calls on weekends but no scheduled jobs.
+
+Sales Rep: And your office address?
+
+Client: 4821 Larimer Street, Denver, CO 80216.
+
+Sales Rep: What counts as an emergency for you?
+
+Client: No heat in winter, no AC when it's over 95 degrees, gas leaks, carbon monoxide, any system that's completely down for a commercial client.
+
+Sales Rep: Who should we contact for emergencies after hours?
+
+Client: First call Mike Tran, our lead tech — his cell is 720-555-0191. If he doesn't pick up within 2 minutes, try Dave Ruiz at 720-555-0234. If neither answers, the caller should leave a message and we'll call back within 30 minutes. We guarantee that.
+
+Sales Rep: What about non-emergency after-hours calls?
+
+Client: Just take a message, tell them we'll call back next business day. No need to escalate.
+
+Sales Rep: Any tools you use we should know about?
+
+Client: We use ServiceTitan for job scheduling. All jobs must be created there. Never use any other system.
+
+Sales Rep: Any other notes?
+
+Client: We have a maintenance contract line — if someone calls about their contract renewal, route them to our office manager Janet at 720-555-0301 during business hours only.

@@ -1,0 +1,34 @@
+DEMO CALL TRANSCRIPT - Account: Reliable Roofing Solutions
+Date: 2024-01-22
+
+Sales Rep: Thanks for joining. Tell me about your company.
+
+Client (Marcus Webb): Reliable Roofing Solutions, we're in Atlanta, Georgia. Residential roofing — repairs, replacements, storm damage, gutters.
+
+Sales Rep: Business hours?
+
+Client: Monday through Friday 8 to 5 Eastern. We sometimes work Saturdays during storm season but that's not guaranteed.
+
+Sales Rep: Address?
+
+Client: 789 Peachtree Industrial Blvd, Norcross, GA 30071.
+
+Sales Rep: What's an emergency for you?
+
+Client: Active roof leak during a storm, structural damage visible, interior flooding due to roof failure.
+
+Sales Rep: Emergency routing?
+
+Client: Contact our field supervisor, Jerome King, at 404-555-0144. Give him a 5-minute window because he's often on roofs. Backup is our office manager, Tanya Simmons, 404-555-0155. If no one answers, tell the caller to place a tarp if safe to do so, take photos, and we'll call within 2 hours.
+
+Sales Rep: After hours non-emergency?
+
+Client: Take full name, address, callback number, and description of the issue. Flag it for next morning.
+
+Sales Rep: Software?
+
+Client: We use AccuLynx for project management. All leads must be logged in AccuLynx. Do not use any other CRM.
+
+Sales Rep: Anything else?
+
+Client: Insurance claim jobs are a big part of our business. If a caller mentions insurance or an adjuster, flag the message as "Insurance Claim" — our dedicated rep handles those.

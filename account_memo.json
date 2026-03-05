@@ -1,0 +1,44 @@
+{
+  "account_id": "acct001",
+  "company_name": "Greenfield HVAC Services",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Friday"
+    ],
+    "start": "7 AM",
+    "end": "6 PM",
+    "timezone": "Mountain Time"
+  },
+  "office_address": "4821 Larimer Street, Denver, CO 80216",
+  "services_supported": [
+    "HVAC Services\nDate: 2024-01-15\n\nSales Rep: Hi, thanks for joining us today"
+  ],
+  "emergency_definition": [
+    "See transcript for emergency triggers"
+  ],
+  "emergency_routing_rules": [
+    {
+      "name": "Dave Ruiz",
+      "phone": "720-555-0234",
+      "order": 1,
+      "timeout_minutes": 2
+    }
+  ],
+  "fallback_after_emergency_fails": "Collect name, number, address. Guarantee callback within 30-60 minutes.",
+  "non_emergency_routing_rules": "Take message with name, number, and issue description. Return call next business day.",
+  "call_transfer_rules": {
+    "timeout_minutes": 2,
+    "retries": 2,
+    "message_if_fails": "I'm sorry I was unable to reach our on-call technician. I have your information and someone will call you back shortly."
+  },
+  "integration_constraints": [
+    "Use ServiceTitan for all job entries. Do not use any other system."
+  ],
+  "special_routing_notes": [],
+  "questions_or_unknowns": [
+    "Full emergency definition list requires manual review of transcript"
+  ],
+  "notes": "Rule-based extraction for Greenfield HVAC Services. Review and verify all fields.",
+  "version": "v1"
+}

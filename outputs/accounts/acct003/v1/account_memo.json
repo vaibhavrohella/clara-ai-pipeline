@@ -1,0 +1,66 @@
+{
+  "company_name": "Apex Electrical Contractors",
+  "business_hours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "start": "07:30 AM",
+    "end": "05:30 PM",
+    "timezone": "Central"
+  },
+  "office_address": "3300 West Diversey Avenue, Chicago, IL 60647",
+  "services_supported": [
+    "Panel upgrades",
+    "Rewiring",
+    "EV charger installs",
+    "Code compliance work"
+  ],
+  "emergency_definition": [
+    "Power outage affecting an entire building",
+    "Exposed live wires",
+    "Electrical fire risk",
+    "Panel sparking",
+    "Industrial equipment down due to electrical failure"
+  ],
+  "emergency_routing_rules": [
+    {
+      "name": "Carlos Medina (Foreman)",
+      "phone": "773-555-0122",
+      "order": 1,
+      "timeout_minutes": 2
+    },
+    {
+      "name": "Phil Hong (Owner)",
+      "phone": "773-555-0133",
+      "order": 2,
+      "timeout_minutes": 2
+    }
+  ],
+  "fallback_after_emergency_fails": "Advise caller to contact ComEd for outages or 911 for fire risk, and confirm we will follow up within one hour",
+  "non_emergency_routing_rules": "Collect name, number, and job description. Return call next business day.",
+  "call_transfer_rules": {
+    "timeout_minutes": 2,
+    "retries": 2,
+    "message_if_fails": "Advise caller to contact ComEd for outages or 911 for fire risk, and confirm we will follow up within one hour"
+  },
+  "integration_constraints": [
+    "Use ServiceTrade for job tracking",
+    "Never create sprinkler or plumbing jobs in ServiceTrade \u2014 only electrical jobs"
+  ],
+  "special_routing_notes": [
+    "No weekend hours except for genuine emergencies",
+    "Dedicated line for EV charger quotes",
+    "If caller specifically asks about EV installs, note prominently in message",
+    "EV charger inquiries are prioritized"
+  ],
+  "questions_or_unknowns": [
+    "What is the dedicated EV charger quote line number?"
+  ],
+  "notes": "Commercial and light industrial electrical contractor in Chicago metro area. Emergency calls to foreman first (2-min window), then owner (2-min window), with 2 attempts each before fallback guidance.",
+  "account_id": "acct003",
+  "version": "v1"
+}

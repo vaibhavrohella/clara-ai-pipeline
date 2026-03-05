@@ -1,0 +1,30 @@
+ONBOARDING CALL TRANSCRIPT - Account: ClearFlow Drain & Sewer (acct005)
+Date: 2024-02-14
+
+Onboarding Specialist: Hi Rachel, final setup review. Any updates?
+
+Client (Rachel): Yes. Bobby Salazar's number is the same but he's now our dispatch lead, not just on-call tech. Title change matters for how you announce the transfer.
+
+Onboarding Specialist: Tina Vargas still backup?
+
+Client: Yes.
+
+Onboarding Specialist: Hours still 7 to 7 Monday-Saturday?
+
+Client: We added Sunday hours: 9 AM to 3 PM. Emergency calls only on Sundays.
+
+Onboarding Specialist: New services?
+
+Client: We're now doing hydro jetting for commercial kitchens. Big new revenue stream.
+
+Onboarding Specialist: Emergency definition changes?
+
+Client: Add "sewage smell in the home without visible backup" — that can indicate a slow leak and we want to treat it as urgent.
+
+Onboarding Specialist: Still using FieldEdge?
+
+Client: Yes. No changes.
+
+Onboarding Specialist: Anything else?
+
+Client: The grease trap note is important — add that any commercial caller should be asked if they're a restaurant or food service. That determines the crew routing.

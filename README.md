@@ -1,3 +1,5 @@
+# Video Link : 
+
 # Clara AI — Demo-to-Agent Automation Pipeline
 
 > Zero-cost automation: Demo call → Retell agent draft → Onboarding updates → Agent v2
@@ -13,7 +15,7 @@ dataset/demo/demo_acctXXX.txt
   [Pipeline A: run_pipeline.py]
          │
          ├─ scripts/extractor.py
-         │     ├─ Extraction: LLM (Claude Haiku) OR rule-based fallback
+         │     ├─ Extraction: LLM (Claude Haiku via OpenRouter) OR rule-based fallback
          │     └─ Prompt generation: LLM OR template fallback
          │
          ├─ outputs/accounts/acctXXX/v1/account_memo.json
@@ -31,11 +33,11 @@ dataset/onboarding/onboard_acctXXX.txt
 ```
 
 **LLM strategy (zero-cost):**
-- Uses `claude-haiku-4-5` — the cheapest Claude model (~$0.001 per call)
-- 5 demo + 5 onboarding calls = ~10 LLM calls total, costs cents
-- **Full fallback**: if `ANTHROPIC_API_KEY` is not set, rule-based extraction + template generation runs instead (truly zero cost)
+- Uses `anthropic/claude-haiku-4-5` routed via **OpenRouter** (free tier, no credit card needed)
+- 5 demo + 5 onboarding = ~10 LLM calls, well within free limits
+- **Full fallback**: if `OPENROUTER_API_KEY` is not set or credits run out, rule-based extraction + template generation runs automatically — pipeline never crashes, always produces output
 
-**n8n workflow** (`workflows/clara_pipeline.n8n.json`) mirrors the Python pipeline and can be used as the production orchestrator.
+**n8n workflow** (`workflows/clara_pipeline.n8n.json`) mirrors the Python pipeline and can be used as a production orchestrator.
 
 ---
 
@@ -44,7 +46,8 @@ dataset/onboarding/onboard_acctXXX.txt
 ### Prerequisites
 
 - Python 3.8+
-- No additional pip installs required (uses only stdlib + urllib)
+- No pip installs required — uses Python stdlib only (`urllib`, `json`, `pathlib`, `re`)
+- Windows, Mac, or Linux
 
 ### 1. Clone the repo
 
@@ -53,26 +56,40 @@ git clone https://github.com/YOUR_USERNAME/clara-ai-pipeline
 cd clara-ai-pipeline
 ```
 
-### 2. (Optional) Set your Anthropic API key for LLM extraction
+### 2. Get a free OpenRouter API key
 
-Get a free API key at [console.anthropic.com](https://console.anthropic.com).
-Free-tier credits are available on signup.
+Sign up at [openrouter.ai](https://openrouter.ai) — free, no credit card needed.
+Copy your API key from the dashboard.
 
+**Mac/Linux:**
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export OPENROUTER_API_KEY=sk-or-...
 ```
 
-If you skip this step, the pipeline runs in **rule-based mode** — still fully functional, outputs still generated.
+**Windows PowerShell:**
+```powershell
+$env:OPENROUTER_API_KEY = "sk-or-..."
+```
 
-### 3. Run the full pipeline
+If you skip this step the pipeline runs in **rule-based mode** — outputs are still fully generated, just without LLM enrichment.
+
+### 3. Verify setup
+
+```bash
+python setup.py
+```
+
+Checks all dataset files are present and the API key is configured.
+
+### 4. Run the full pipeline
 
 ```bash
 python run_pipeline.py
 ```
 
-This processes all 5 demo calls (Pipeline A) and all 5 onboarding calls (Pipeline B).
+Runs Pipeline A (all 5 demo calls → v1) then Pipeline B (all 5 onboarding calls → v2).
 
-### 4. Run options
+### 5. Run options
 
 ```bash
 # Only Pipeline A (demo → v1)
@@ -81,20 +98,36 @@ python run_pipeline.py --pipeline A
 # Only Pipeline B (onboarding → v2)
 python run_pipeline.py --pipeline B
 
-# Single account
+# Single account, both pipelines
 python run_pipeline.py --account acct001
 
-# Single account, only onboarding update
+# Single account, onboarding only
 python run_pipeline.py --account acct003 --pipeline B
 ```
 
-### 5. Plug in your own dataset
+### 6. Clean run (for demos / fresh start)
+
+**Windows PowerShell:**
+```powershell
+Remove-Item -Recurse -Force .\outputs\accounts\* -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force .\changelog\* -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force .\scripts\__pycache__ -ErrorAction SilentlyContinue
+python run_pipeline.py
+```
+
+**Mac/Linux:**
+```bash
+rm -rf outputs/accounts/* changelog/* scripts/__pycache__
+python run_pipeline.py
+```
+
+### 7. Plug in your own dataset
 
 Drop transcript `.txt` files into:
 - `dataset/demo/demo_acctXXX.txt`
 - `dataset/onboarding/onboard_acctXXX.txt`
 
-Add your accounts to the `ACCOUNT_MANIFEST` dict in `run_pipeline.py`:
+Add entries to `ACCOUNT_MANIFEST` in `run_pipeline.py`:
 
 ```python
 ACCOUNT_MANIFEST = {
@@ -103,7 +136,6 @@ ACCOUNT_MANIFEST = {
         "demo": "demo_acct006.txt",
         "onboarding": "onboard_acct006.txt",
     },
-    ...
 }
 ```
 
@@ -140,7 +172,7 @@ changelog/
 | `services_supported` | List of services offered |
 | `emergency_definition` | List of emergency triggers |
 | `emergency_routing_rules` | Ordered list: name, phone, timeout |
-| `fallback_after_emergency_fails` | What to say/do if all contacts fail |
+| `fallback_after_emergency_fails` | What to do/say if all contacts fail |
 | `non_emergency_routing_rules` | After-hours non-emergency instructions |
 | `call_transfer_rules` | Timeout, retries, failure message |
 | `integration_constraints` | e.g. "only use ServiceTitan" |
@@ -166,47 +198,48 @@ changelog/
 
 ---
 
-## n8n Workflow Setup
+## n8n Workflow (Optional)
 
-### Option A: Run with n8n (Docker)
+The workflow export at `workflows/clara_pipeline.n8n.json` is provided as a production orchestration option. The Python scripts are the primary implementation and do not require Docker.
 
-```bash
-# Start n8n locally
-docker run -it --rm \
-  --name n8n \
-  -p 5678:5678 \
-  -v ~/.n8n:/home/node/.n8n \
-  -v $(pwd):/data \
-  -e ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY \
+To run n8n locally with Docker:
+
+**Windows PowerShell:**
+```powershell
+docker run -it --rm `
+  --name clara-n8n `
+  -p 5678:5678 `
+  -e OPENROUTER_API_KEY=$env:OPENROUTER_API_KEY `
+  -v n8n_data:/home/node/.n8n `
   n8nio/n8n
-
-# Open http://localhost:5678
 ```
 
-Import workflow:
-1. Open n8n UI
-2. Click **Import** → upload `workflows/clara_pipeline.n8n.json`
-3. Set credentials: Anthropic API key in Credentials panel
-4. Activate workflow
+**Mac/Linux:**
+```bash
+docker run -it --rm \
+  --name clara-n8n \
+  -p 5678:5678 \
+  -e OPENROUTER_API_KEY=$OPENROUTER_API_KEY \
+  -v n8n_data:/home/node/.n8n \
+  n8nio/n8n
+```
 
-Trigger Pipeline A:
+Then open [http://localhost:5678](http://localhost:5678), click Import, and load `workflows/clara_pipeline.n8n.json`.
+
+Trigger Pipeline A via webhook:
 ```bash
 curl -X POST http://localhost:5678/webhook/pipeline-a \
   -H "Content-Type: application/json" \
   -d '{"account_id":"acct001","transcript_text":"..."}'
 ```
 
-### Option B: Run Python directly (simpler)
-
-See "How to Run Locally" above. The Python scripts are the source of truth.
-
 ---
 
 ## Retell Setup
 
-1. Create free account at [retellai.com](https://retellai.com)
-2. Retell's free tier may not support programmatic agent creation via API
-3. **Manual import steps** (included in every `agent_spec.json`):
+1. Create a free account at [retellai.com](https://retellai.com)
+2. The free tier does not support programmatic agent creation via API
+3. **Manual import steps** (also included inside every `agent_spec.json`):
    - Log into Retell dashboard
    - Click **Create Agent**
    - Paste the `system_prompt` field into the System Prompt box
@@ -214,7 +247,7 @@ See "How to Run Locally" above. The Python scripts are the source of truth.
    - Configure call transfer numbers from `key_variables.emergency_contacts`
    - Save and run a test call
 
-If Retell API access becomes available, replace the manual step with:
+When Retell API access is available, replace the manual step with:
 ```python
 import requests
 requests.post("https://api.retellai.com/create-agent",
@@ -226,13 +259,13 @@ requests.post("https://api.retellai.com/create-agent",
 
 ## Dashboard
 
-Open `dashboard/index.html` in any browser — no server needed.
+Open `dashboard/index.html` in any browser — no server needed, fully static HTML.
 
 Shows:
-- All 5 accounts with v1/v2 status
+- All 5 accounts with v1/v2 status badges
 - Services, hours, timezone per account
 - Interactive v1→v2 diff viewer per account
-- Summary metrics
+- Summary metrics (accounts processed, agents generated, changes logged)
 
 ---
 
@@ -240,31 +273,31 @@ Shows:
 
 | Variable | Required | Description |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Optional | Claude API key. If absent, rule-based mode runs. |
-| `ASANA_API_KEY` | Optional | For task creation in Asana (n8n only) |
-| `ASANA_PROJECT_ID` | Optional | Asana project ID for task creation |
+| `OPENROUTER_API_KEY` | Optional | Free key from [openrouter.ai](https://openrouter.ai). If absent, rule-based mode runs. |
+| `ASANA_API_KEY` | Optional | For task creation in Asana (n8n workflow only) |
+| `ASANA_PROJECT_ID` | Optional | Asana project ID (n8n workflow only) |
 
 ---
 
 ## Known Limitations
 
-1. **Rule-based extraction** is a best-effort fallback — it catches common patterns but won't handle unusual transcript formats without adjustment.
-2. **LLM extraction with real API key** gives significantly better results, especially for complex routing rules.
-3. **Audio files**: Pipeline accepts transcripts only. For audio, run Whisper locally first: `whisper audio.mp3 --output_format txt`
-4. **Retell API**: Free tier limitations prevent fully automated agent creation. Manual import via UI is the current approach.
-5. **Asana integration**: Requires separate Asana API key (free account). Optional.
+1. **OpenRouter free tier**: Each free account has a limited token budget. If credits run out mid-run, the pipeline automatically falls back to rule-based extraction and continues without crashing.
+2. **Rule-based fallback**: Reliably catches common transcript patterns. Less accurate on unusual or heavily informal transcript formats.
+3. **Audio files**: Pipeline accepts `.txt` transcripts only. For audio input, transcribe first: `whisper audio.mp3 --output_format txt`
+4. **Retell API**: Free tier does not support programmatic agent creation. Manual paste into Retell UI is the current approach.
+5. **Windows __pycache__**: If you update `scripts/extractor.py`, always delete `scripts/__pycache__` before re-running to ensure Python loads the updated file.
 
 ---
 
 ## What I'd Improve with Production Access
 
-- **Whisper integration**: Auto-transcribe audio files before extraction
-- **Supabase backend**: Replace file-based storage with Supabase for real-time querying and a proper audit trail
-- **Retell API**: Full programmatic agent creation, activation, and testing
-- **Confidence scoring**: Flag low-confidence extractions for human review
-- **Webhook-driven**: Trigger pipeline automatically when a file lands in a cloud folder (Google Drive webhook → n8n)
-- **Evaluation loop**: Replay test calls against generated agents and score results
-- **Multi-language**: Extend to Spanish-language transcripts
+- **Whisper integration**: Auto-transcribe audio files as a pipeline step before extraction
+- **Supabase backend**: Replace file-based storage with a real database for querying, audit trail, and multi-user access
+- **Retell API**: Full programmatic agent creation, versioning, and test call triggering
+- **Confidence scoring**: Flag low-confidence LLM extractions for human review before saving
+- **Webhook-driven ingestion**: Trigger pipeline automatically when a file lands in Google Drive or S3
+- **Evaluation loop**: Replay test calls against generated agents and score routing accuracy
+- **Multi-language support**: Extend extraction prompts to handle Spanish-language transcripts
 
 ---
 
@@ -272,9 +305,10 @@ Shows:
 
 - [x] Pipeline A: Demo call → v1 account memo + agent spec (5 accounts)
 - [x] Pipeline B: Onboarding → v2 memo + agent spec + changelog (5 accounts)
-- [x] n8n workflow JSON export
-- [x] Versioning: v1 → v2 diffs and changelogs
-- [x] Dashboard with diff viewer
+- [x] n8n workflow JSON export (`workflows/clara_pipeline.n8n.json`)
+- [x] Versioning: v1 → v2 diffs and changelogs per account
+- [x] Dashboard with interactive diff viewer (`dashboard/index.html`)
 - [x] README with architecture, run instructions, known limitations
-- [x] Zero-cost constraint respected (LLM optional, rule-based fallback always available)
-- [x] Reproducible: clone → run → outputs generated
+- [x] Zero-cost: OpenRouter free tier for LLM, rule-based fallback if credits exhausted
+- [x] Reproducible on Windows, Mac, Linux — no pip installs, stdlib only
+- [x] Works end-to-end: clone → set key → `python run_pipeline.py` → all outputs generated
